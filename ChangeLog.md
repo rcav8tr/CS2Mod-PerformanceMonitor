@@ -1,1 +1,1 @@
-﻿- Update for game version 1.5.7.
+﻿- Save settings when changed.

@@ -11,7 +11,7 @@
 		<PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
 		<Title>Performance Monitor</Title>
         <AssemblyTitle>$(Title)</AssemblyTitle>
-		<Version>1.0.10</Version>
+		<Version>1.0.11</Version>
 		<Description>Monitor your computer's performance data.</Description>
 		<Copyright>Copyright © 2024-2026</Copyright>
         <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
@@ -101,6 +101,12 @@
     <Import Project="Properties\PublishConfiguration.csproj" />
     <ItemGroup>
         <None Include="Properties\PublishConfiguration.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+      <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.28.0">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
     </ItemGroup>
 
     <!-- Automatically build the UI with the project. -->

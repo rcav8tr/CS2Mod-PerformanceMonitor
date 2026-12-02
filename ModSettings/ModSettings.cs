@@ -22,11 +22,15 @@ namespace PerformanceMonitor
         // Activation key binding action name.
         public const string ActivationKeyActionName = "ActivationKeyBinding";
 
-        // Whether or not settings are loaded.
-        private bool _loaded = false;
-
         // Other systems.
         private readonly UISystem _uiSystem;
+
+        // Whether or not settings are loaded.
+        private bool _loaded;
+        public void Loaded()
+        {
+            _loaded = true;
+        }
 
         public ModSettings(IMod mod) : base(mod)
         {
@@ -50,23 +54,19 @@ namespace PerformanceMonitor
             MainPanelPositionY = ModSettingsDefaults.MainPanelPositionY;
         }
 
-        /// <summary>
-        /// Set loaded flag.
-        /// </summary>
-        public void Loaded()
-        {
-            _loaded = true;
-        }
+        // Normally, settings are saved only when the game exits normally.
+        // If the game crashes, then changed settings are not saved.
+        // To prevent this, every setting has a set accessor that saves all settings when the setting is changed.
 
         // Main panel visibility.
-        [SettingsUIHidden]
-        public bool MainPanelVisible { get; set; }
+        private bool _mainPanelVisible;
+        [SettingsUIHidden] public bool MainPanelVisible { get => _mainPanelVisible; set { _mainPanelVisible = value; Save(); } }
 
         // Main panel position (in pixels).
-        [SettingsUIHidden]
-        public int MainPanelPositionX { get; set; }
-        [SettingsUIHidden]
-        public int MainPanelPositionY { get; set; }
+        private int _mainPanelPositionX;
+        private int _mainPanelPositionY;
+        [SettingsUIHidden] public int MainPanelPositionX { get => _mainPanelPositionX; set { _mainPanelPositionX = value; Save(); } }
+        [SettingsUIHidden] public int MainPanelPositionY { get => _mainPanelPositionY; set { _mainPanelPositionY = value; Save(); } }
 
         // Activation key binding.  Default is Ctrl+Shift+P.
         private ProxyBinding _activationKeyBinding;
@@ -74,8 +74,8 @@ namespace PerformanceMonitor
         [SettingsUISection(GroupGeneral)]
         public ProxyBinding ActivationKeyBinding
         {
-            get { return _activationKeyBinding; }
-            set { _activationKeyBinding = value; UpdateMainPanelUISettingsIfLoaded(); }
+            get => _activationKeyBinding;
+            set { _activationKeyBinding = value; UpdateMainPanelUISettingsIfLoaded(); Save(); }
         }
 
         // Button to reset main panel position.
@@ -96,7 +96,7 @@ namespace PerformanceMonitor
 
         // Display mod version in settings.
         [SettingsUISection(GroupAbout)]
-        public string ModVersion { get { return ModAssemblyInfo.Version; } }
+        public string ModVersion => ModAssemblyInfo.Version;
 
         /// <summary>
         /// Update main panel settings in UI if settings are loaded.
@@ -108,6 +108,22 @@ namespace PerformanceMonitor
             if (_loaded)
             {
                 _uiSystem.UpdateMainPanelUISettings();
+            }
+        }
+
+        /// <summary>
+        /// Save settings.
+        /// </summary>
+        private void Save()
+        {
+            // Settings must be loaded.
+            // This prevents saving while settings are being initialized.
+            if (_loaded)
+            {
+                // For unknown reasons, calling ApplyAndSave here does not immediately write settings to the file for this mod.
+                // So save settings for the game and all mods.
+                // Unfortunately, this causes a very brief pause in the game.
+                AssetDatabase.global.SaveSettings();
             }
         }
     }
