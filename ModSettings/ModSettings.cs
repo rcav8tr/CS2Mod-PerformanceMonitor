@@ -49,9 +49,10 @@ namespace PerformanceMonitor
         public override void SetDefaults()
         {
             // It is important to set a default for every value.
-            MainPanelVisible   = ModSettingsDefaults.MainPanelVisible;
-            MainPanelPositionX = ModSettingsDefaults.MainPanelPositionX;
-            MainPanelPositionY = ModSettingsDefaults.MainPanelPositionY;
+            MainPanelVisible     = ModSettingsDefaults.MainPanelVisible;
+            MainPanelPositionX   = ModSettingsDefaults.MainPanelPositionX;
+            MainPanelPositionY   = ModSettingsDefaults.MainPanelPositionY;
+            HideActivationButton = false;
         }
 
         // Normally, settings are saved only when the game exits normally.
@@ -67,6 +68,15 @@ namespace PerformanceMonitor
         private int _mainPanelPositionY;
         [SettingsUIHidden] public int MainPanelPositionX { get => _mainPanelPositionX; set { _mainPanelPositionX = value; Save(); } }
         [SettingsUIHidden] public int MainPanelPositionY { get => _mainPanelPositionY; set { _mainPanelPositionY = value; Save(); } }
+
+        // Whether or not to hide the activation button.
+        private bool _hideActivationButton;
+        [SettingsUISection(GroupGeneral)]
+        public bool HideActivationButton
+        {
+            get => _hideActivationButton;
+            set { _hideActivationButton = value; UpdateMainPanelUISettingsIfLoaded(); Save(); }
+        }
 
         // Activation key binding.  Default is Ctrl+Shift+P.
         private ProxyBinding _activationKeyBinding;

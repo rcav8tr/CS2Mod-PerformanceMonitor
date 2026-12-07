@@ -41,6 +41,8 @@ namespace PerformanceMonitor
         public const string SettingTitle = "Options.SECTION[PerformanceMonitor.PerformanceMonitor.Mod]";
         public const string SettingBindingMap = "Options.INPUT_MAP[PerformanceMonitor.PerformanceMonitor.Mod]";
         public const string SettingGroupGeneral = "Options.GROUP[PerformanceMonitor.PerformanceMonitor.Mod.General]";
+        public const string SettingHideActivationButtonLabel = "Options.OPTION[PerformanceMonitor.PerformanceMonitor.Mod.ModSettings.HideActivationButton]";
+        public const string SettingHideActivationButtonDesc = "Options.OPTION_DESCRIPTION[PerformanceMonitor.PerformanceMonitor.Mod.ModSettings.HideActivationButton]";
         public const string SettingActivationKeyBinding = "Options.OPTION[PerformanceMonitor.PerformanceMonitor.Mod/ActivationKeyBinding/binding]";
         public const string SettingActivationKeyBindingLabel = "Options.OPTION[PerformanceMonitor.PerformanceMonitor.Mod.ModSettings.ActivationKeyBinding]";
         public const string SettingActivationKeyBindingDesc = "Options.OPTION_DESCRIPTION[PerformanceMonitor.PerformanceMonitor.Mod.ModSettings.ActivationKeyBinding]";

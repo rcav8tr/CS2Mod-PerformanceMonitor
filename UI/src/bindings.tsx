@@ -5,10 +5,11 @@ import { UIEventName } from "uiConstants";
 // Define main panel UI settings.
 export type MainPanelUISettings =
 {
-    activationKey:  any;
-    panelVisible:   boolean;
-    panelPositionX: number;
-    panelPositionY: number;
+    hideActivationButton: boolean;
+    activationKey:        any;
+    panelVisible:         boolean;
+    panelPositionX:       number;
+    panelPositionY:       number;
 }
 
 // Main panel UI settings.

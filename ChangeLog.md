@@ -1,1 +1,1 @@
-﻿- Save settings when changed.
+﻿- Allow activation button to be hidden.

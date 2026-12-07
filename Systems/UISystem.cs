@@ -645,6 +645,8 @@ namespace PerformanceMonitor
         private void WriteMainPanelUISettings(IJsonWriter writer)
         {
 			writer.TypeBegin(ModAssemblyInfo.Name + ".MainPanelUISettings");
+			writer.PropertyName("hideActivationButton");
+			writer.Write(Mod.ModSettings.HideActivationButton);
 			writer.PropertyName("activationKey");
             Mod.ModSettings.ActivationKeyBinding.Write(writer);
 			writer.PropertyName("panelVisible");

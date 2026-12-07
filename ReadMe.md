@@ -57,6 +57,10 @@ Memory Usage is the amount of memory utilized as a percent of its capacity.
 - Displayed only for computers running Windows.
 
 # Options
+The Hide Activation Button checkbox allows you to hide the hide the button that shows the window.
+- Default is visible (unchecked).
+- When the button is hidden, the keyboard shortcut can still be used to display or hide the window.
+
 The Activation Key allows you to set the keyboard sequence to show and hide the window.
 
 The Reset Window Position button sets the window to its default position in case the window somehow ends up off screen.

@@ -79,6 +79,8 @@ namespace PerformanceMonitor
             { "SettingBindingMap",                 Mod.ModSettings.GetBindingMapLocaleID()                                            },
             
             { "SettingGroupGeneral",               Mod.ModSettings.GetOptionGroupLocaleID(ModSettings.GroupGeneral)                   },
+            { "SettingHideActivationButtonLabel",  Mod.ModSettings.GetOptionLabelLocaleID(nameof(ModSettings.HideActivationButton))   },
+            { "SettingHideActivationButtonDesc",   Mod.ModSettings.GetOptionDescLocaleID (nameof(ModSettings.HideActivationButton))   },
             { "SettingActivationKeyBinding",       Mod.ModSettings.GetBindingKeyLocaleID (nameof(ModSettings.ActivationKeyBinding))   },
             { "SettingActivationKeyBindingLabel",  Mod.ModSettings.GetOptionLabelLocaleID(nameof(ModSettings.ActivationKeyBinding))   },
             { "SettingActivationKeyBindingDesc",   Mod.ModSettings.GetOptionDescLocaleID (nameof(ModSettings.ActivationKeyBinding))   },

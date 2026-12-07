@@ -39,6 +39,8 @@ export class UITranslationKey
     public static SettingTitle: string = "Options.SECTION[PerformanceMonitor.PerformanceMonitor.Mod]";
     public static SettingBindingMap: string = "Options.INPUT_MAP[PerformanceMonitor.PerformanceMonitor.Mod]";
     public static SettingGroupGeneral: string = "Options.GROUP[PerformanceMonitor.PerformanceMonitor.Mod.General]";
+    public static SettingHideActivationButtonLabel: string = "Options.OPTION[PerformanceMonitor.PerformanceMonitor.Mod.ModSettings.HideActivationButton]";
+    public static SettingHideActivationButtonDesc: string = "Options.OPTION_DESCRIPTION[PerformanceMonitor.PerformanceMonitor.Mod.ModSettings.HideActivationButton]";
     public static SettingActivationKeyBinding: string = "Options.OPTION[PerformanceMonitor.PerformanceMonitor.Mod/ActivationKeyBinding/binding]";
     public static SettingActivationKeyBindingLabel: string = "Options.OPTION[PerformanceMonitor.PerformanceMonitor.Mod.ModSettings.ActivationKeyBinding]";
     public static SettingActivationKeyBindingDesc: string = "Options.OPTION_DESCRIPTION[PerformanceMonitor.PerformanceMonitor.Mod.ModSettings.ActivationKeyBinding]";

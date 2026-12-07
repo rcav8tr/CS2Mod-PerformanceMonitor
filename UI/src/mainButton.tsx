@@ -18,18 +18,23 @@ export const MainButton = () =>
 
     return (
         <>
-            <DescriptionTooltipWithKeyBind
-                title={translate(UITranslationKey.Title)}
-                description={translate(UITranslationKey.Description)}
-                keyBind={mainPanelUISettings.activationKey}
-            >
-                <Button
-                    src={stopwatchIcon}
-                    variant="floating"
-                    selected={mainPanelUISettings.panelVisible}
-                    onSelect={() => trigger(UIEventName.GroupName, UIEventName.MainButtonClicked)}
-                />
-            </DescriptionTooltipWithKeyBind>
+            {
+                mainPanelUISettings.hideActivationButton ||
+                (
+                    <DescriptionTooltipWithKeyBind
+                        title={translate(UITranslationKey.Title)}
+                        description={translate(UITranslationKey.Description)}
+                        keyBind={mainPanelUISettings.activationKey}
+                    >
+                        <Button
+                            src={stopwatchIcon}
+                            variant="floating"
+                            selected={mainPanelUISettings.panelVisible}
+                            onSelect={() => trigger(UIEventName.GroupName, UIEventName.MainButtonClicked)}
+                        />
+                    </DescriptionTooltipWithKeyBind>
+                )
+            }
         </>
     );
 }
