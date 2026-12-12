@@ -55,19 +55,12 @@ namespace PerformanceMonitor
             HideActivationButton = false;
         }
 
-        // Normally, settings are saved only when the game exits normally.
-        // If the game crashes, then changed settings are not saved.
-        // To prevent this, every setting has a set accessor that saves all settings when the setting is changed.
-
         // Main panel visibility.
-        private bool _mainPanelVisible;
-        [SettingsUIHidden] public bool MainPanelVisible { get => _mainPanelVisible; set { _mainPanelVisible = value; Save(); } }
+        [SettingsUIHidden] public bool MainPanelVisible { get; set; }
 
         // Main panel position (in pixels).
-        private int _mainPanelPositionX;
-        private int _mainPanelPositionY;
-        [SettingsUIHidden] public int MainPanelPositionX { get => _mainPanelPositionX; set { _mainPanelPositionX = value; Save(); } }
-        [SettingsUIHidden] public int MainPanelPositionY { get => _mainPanelPositionY; set { _mainPanelPositionY = value; Save(); } }
+        [SettingsUIHidden] public int MainPanelPositionX { get; set; }
+        [SettingsUIHidden] public int MainPanelPositionY { get; set; }
 
         // Whether or not to hide the activation button.
         private bool _hideActivationButton;
@@ -75,7 +68,7 @@ namespace PerformanceMonitor
         public bool HideActivationButton
         {
             get => _hideActivationButton;
-            set { _hideActivationButton = value; UpdateMainPanelUISettingsIfLoaded(); Save(); }
+            set { _hideActivationButton = value; UpdateMainPanelUISettingsIfLoaded(); }
         }
 
         // Activation key binding.  Default is Ctrl+Shift+P.
@@ -85,7 +78,7 @@ namespace PerformanceMonitor
         public ProxyBinding ActivationKeyBinding
         {
             get => _activationKeyBinding;
-            set { _activationKeyBinding = value; UpdateMainPanelUISettingsIfLoaded(); Save(); }
+            set { _activationKeyBinding = value; UpdateMainPanelUISettingsIfLoaded(); }
         }
 
         // Button to reset main panel position.
@@ -118,22 +111,6 @@ namespace PerformanceMonitor
             if (_loaded)
             {
                 _uiSystem.UpdateMainPanelUISettings();
-            }
-        }
-
-        /// <summary>
-        /// Save settings.
-        /// </summary>
-        private void Save()
-        {
-            // Settings must be loaded.
-            // This prevents saving while settings are being initialized.
-            if (_loaded)
-            {
-                // For unknown reasons, calling ApplyAndSave here does not immediately write settings to the file for this mod.
-                // So save settings for the game and all mods.
-                // Unfortunately, this causes a very brief pause in the game.
-                AssetDatabase.global.SaveSettings();
             }
         }
     }

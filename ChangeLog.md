@@ -1,1 +1,1 @@
-﻿- Allow activation button to be hidden.
+﻿- Update how settings are handled.

@@ -109,7 +109,7 @@ To receive an invitation to the Discord server for mod discussion, go to:  [http
     <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/performance-monitor.1700151" />
 
     <!-- Version of the mod.  Copied from assembly Version. -->
-    <ModVersion Value="1.0.12" />
+    <ModVersion Value="1.0.14" />
 
     <!-- Recommended version of the base game to use the mod. -->
     <GameVersion Value="1.7.0*" />
@@ -119,7 +119,7 @@ To receive an invitation to the Discord server for mod discussion, go to:  [http
 
     <!-- Change log.  Copied from ChangeLog.md file.  Supports minimal markdown subset. -->
     <ChangeLog>
-- Allow activation button to be hidden.
+- Update how settings are handled.
 </ChangeLog>
 
     <!-- External links.  Can be set multiple times. -->
